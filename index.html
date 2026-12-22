@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منيو قرشم | مشويات وطواجن سمنود</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img class="logo" src="images/logo.jpg" alt="شعار قرشم">
+  <h1>على الفحم… <em>وعلى أصوله</em></h1>
+  <p>مشويات وطواجن وصواني. ومتاح شوي لحوم أو فراخ بالطلب.</p>
+  <div class="actions"><a href="#menu">اطلب دلوقتي</a><a href="tel:01033842429">كلّمنا</a></div>
+  <img class="plate" src="images/grill.jpg" alt="طبق مشويات">
+</header>
+<nav><input id="search" type="search" placeholder="دوّر على صنف…" aria-label="بحث"><div id="tabs"></div></nav>
+<div class="cats" id="cats"></div>
+<main id="menu"></main>
+<footer><p>سمنود، أمام حديقة الطفل</p><a href="tel:01033842429">للطلب والتوصيل: 01033842429</a></footer>
+<button id="basket" aria-label="السلة">🛒<span id="count"></span></button>
+<dialog id="cart"><div class="head"><h2>طلبك</h2><button data-close>إغلاق</button></div>
+  <ul id="lines"></ul><p id="total"></p><button class="btn" id="go">إتمام الطلب</button><button class="btn line" id="last">آخر إيصال</button></dialog>
+<dialog id="checkout"><div class="head"><h2>بيانات الأوردر</h2><button data-close>إغلاق</button></div>
+  <form id="form">
+    <label>الاسم<input name="name" required autocomplete="name"></label>
+    <label>رقم الموبايل<input name="phone" type="tel" required autocomplete="tel"></label>
+    <label>طريقة الاستلام<select name="type"><option>توصيل</option><option>استلام من المطعم</option></select></label>
+    <label id="addr">العنوان بالتفصيل<textarea name="address" rows="2" required></textarea></label>
+    <label>ملاحظات (اختياري)<textarea name="notes" rows="2"></textarea></label>
+    <button class="btn">تأكيد البيانات</button>
+  </form></dialog>
+<dialog id="receipt"></dialog>
+<script src="script.js"></script>
+</body>
+</html>
