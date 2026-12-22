@@ -8,6 +8,16 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 </style>`);
 document.body.insertAdjacentHTML("beforeend", '<div id="toast" popover="manual" role="alert"></div><dialog id="done"></dialog>');
 
+// الأوردر اللي وصل للمطعم مش محتاج يتبعت تاني على واتساب
+const baseReceipt = receipt;
+receipt = (o) => {
+  baseReceipt(o);
+  if (!o.sent) return;
+  const link = $("receipt").querySelector('a[href^="https://wa.me"]');
+  link.previousElementSibling.textContent = "طلبك وصل للمطعم ✅";
+  link.remove();
+};
+
 let toastTimer;
 function toast(text, ok) {
   const t = $("toast");
@@ -33,10 +43,12 @@ form.onsubmit = async (e) => {
 
   const delivery = f.type === "توصيل";
   const body = {
+    order_id: `QR-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`.toUpperCase(),
     name: f.name.trim(),
     phone,
     delivery_method: delivery ? "delivery" : "pickup",
     address: delivery ? f.address.trim() : "استلام من المطعم",
+    items: lines.map((l) => ({ name: l.name, quantity: l.q, price: l.price, bread: l.bread || "" })),
   };
   if (f.notes.trim()) body.notes = f.notes.trim();
 
@@ -56,11 +68,11 @@ form.onsubmit = async (e) => {
       toast([data.message || "لم يتم تسجيل الأوردر، حاول مجددا", ...errors].join(" - "), false);
       return;
     }
-    const now = new Date();
     lastOrder = {
       ...f, phone, address: delivery ? f.address : "", lines, total: sum(lines),
-      date: now.toLocaleString("ar-EG"),
-      id: `QR-${now.getTime().toString(36)}-${Math.random().toString(36).slice(2, 5)}`.toUpperCase(),
+      date: new Date().toLocaleString("ar-EG"),
+      id: body.order_id,
+      sent: true,
     };
     save("qrshm-last", lastOrder);
     cart = {};
@@ -70,10 +82,11 @@ form.onsubmit = async (e) => {
     render();
     $("checkout").close();
     $("done").innerHTML = `<h2>تم تسجيل الأوردر ✅</h2>
+      <p>رقم الأوردر: <b dir="ltr">${body.order_id}</b></p>
       <p>هيتواصل معاك المطعم في أقرب وقت ممكن.</p>
       <p><b>نورتنا يا ${esc(body.name)}! الفحم والع ومستنيك تاني 🔥</b></p>
       <button class="btn" data-close>رجوع للمنيو</button>
-      <button class="btn line" id="show">اعرض الإيصال بالأصناف</button>`;
+      <button class="btn line" id="show">اعرض الإيصال</button>`;
     $("done").showModal();
     $("show").onclick = () => { $("done").close(); receipt(lastOrder); };
     toast(data.message || "تم استلام الطلب بنجاح", true);
