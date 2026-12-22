@@ -6,7 +6,7 @@ h1,h2{font-family:Lalezar,Tajawal,sans-serif;font-weight:400}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 [hidden]{display:none!important}
-header{background:var(--black);color:var(--silver);text-align:center;padding:24px 18px 0;border-radius:0 0 50% 50%/0 0 36px 36px;overflow:hidden}
+header{background:var(--black);color:var(--silver);text-align:center;padding:24px 18px 42px;border-radius:0 0 50% 50%/0 0 36px 36px;overflow:hidden}
 .logo{width:min(64vw,250px)}
 h1{font-size:clamp(2rem,9vw,3.6rem);color:#fff;line-height:1.35}
 h1 em{font-style:normal;color:var(--red);display:inline-block}
